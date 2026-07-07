@@ -53,11 +53,12 @@ export function FacilitiesSection() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionHeading
-          title="World-Class Facilities"
-          subtitle="Everything you need for a comfortable and productive living experience"
+          title="Welcome to The Fort Residency"
+          subtitle="Your trusted partner for premium, affordable hostel since 2020"
           titleClassName="text-white"
           subtitleClassName="text-white/90"
         />
+        
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-6">
           {siteConfig.facilities.map((facility) => {

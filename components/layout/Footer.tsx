@@ -13,23 +13,21 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-gray-900 text-gray-100 py-16 md:py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12 mb-12 md:mb-16">
-          {/* Brand Section */}
+    <footer className="bg-gray-900 py-16 text-gray-100 md:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-12 grid grid-cols-1 gap-8 sm:gap-12 md:grid-cols-2 lg:grid-cols-4 md:mb-16">
           <div>
             <div className="mb-4">
               <Logo width={40} height={40} href="/" />
             </div>
-            <p className="text-gray-400 text-xs sm:text-sm leading-relaxed">
+            <p className="text-xs leading-relaxed text-gray-400 sm:text-sm">
               {siteConfig.businessInfo.description}
             </p>
           </div>
 
-          {/* Footer Navigation Sections */}
           {siteConfig.footerNavigation.map((section) => (
             <div key={section.title}>
-              <h3 className="text-base sm:text-lg font-semibold mb-4">
+              <h3 className="mb-4 text-base font-semibold sm:text-lg">
                 {section.title}
               </h3>
               <ul className="space-y-2 text-xs sm:text-sm">
@@ -45,7 +43,7 @@ export function Footer() {
                           ? "noopener noreferrer"
                           : undefined
                       }
-                      className="text-gray-400 hover:text-amber-500 transition-colors duration-300"
+                      className="text-gray-400 transition-colors duration-300 hover:text-amber-500"
                     >
                       {link.label}
                     </Link>
@@ -55,32 +53,31 @@ export function Footer() {
             </div>
           ))}
 
-          {/* Contact Info - Responsive */}
           <div className="lg:hidden">
-            <h3 className="text-base sm:text-lg font-semibold mb-4">Contact</h3>
+            <h3 className="mb-4 text-base font-semibold sm:text-lg">Contact</h3>
             <ul className="space-y-3 text-xs sm:text-sm">
               <li className="flex items-center gap-2 text-gray-400">
-                <Phone className="w-4 h-4 text-amber-500 shrink-0" />
+                <Phone className="h-4 w-4 shrink-0 text-amber-500" />
                 <a
                   href={`tel:${siteConfig.contactInfo.phoneRaw}`}
-                  className="hover:text-amber-500 transition-colors"
+                  className="transition-colors hover:text-amber-500"
                 >
                   {siteConfig.contactInfo.phone}
                 </a>
                 <span>|</span>
                 <a
                   href={`tel:${siteConfig.contactInfo.alternatePhoneRaw}`}
-                  className="hover:text-amber-500 transition-colors"
+                  className="transition-colors hover:text-amber-500"
                 >
                   {siteConfig.contactInfo.alternatePhone}
                 </a>
               </li>
               <li className="flex items-center gap-2 text-gray-400">
-                <Mail className="w-4 h-4 text-amber-500 shrink-0" />
+                <Mail className="h-4 w-4 shrink-0 text-amber-500" />
                 {siteConfig.contactInfo.email ? (
                   <a
                     href={`mailto:${siteConfig.contactInfo.email}`}
-                    className="hover:text-amber-500 transition-colors"
+                    className="transition-colors hover:text-amber-500"
                   >
                     {siteConfig.contactInfo.email}
                   </a>
@@ -89,41 +86,38 @@ export function Footer() {
                 )}
               </li>
               <li className="flex items-start gap-2 text-gray-400">
-                <MapPin className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
                 <span>{siteConfig.contactInfo.address}</span>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Divider */}
         <div className="border-t border-gray-800 pt-8 sm:pt-12">
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-6">
-            {/* Copyright */}
-            <p className="text-xs sm:text-sm text-gray-400 text-center sm:text-left">
+          <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
+            <p className="text-center text-xs text-gray-400 sm:text-left sm:text-sm">
               &copy; {currentYear} {siteConfig.businessInfo.name}. All rights
               reserved.
             </p>
 
-            {/* Social Media Links */}
-            <div className="flex gap-4 justify-center">
+            <div className="flex justify-center gap-4">
               <a
                 href={siteConfig.socialMedia.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition-colors duration-300 text-gray-100"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-800 text-gray-100 transition-colors duration-300 hover:bg-amber-600"
                 aria-label="Instagram"
               >
-                <FaInstagram className="w-5 h-5" />
+                <FaInstagram className="h-5 w-5" />
               </a>
               <a
                 href={siteConfig.socialMedia.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition-colors duration-300 text-gray-100"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-800 text-gray-100 transition-colors duration-300 hover:bg-amber-600"
                 aria-label="WhatsApp"
               >
-                <FaWhatsapp className="w-5 h-5" />
+                <FaWhatsapp className="h-5 w-5" />
               </a>
             </div>
           </div>

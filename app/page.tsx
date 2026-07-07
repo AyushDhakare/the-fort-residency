@@ -55,7 +55,7 @@ export default function Home() {
         <Hero />
 
         {/* Introduction Section */}
-        <section className="py-20 sm:py-24 md:py-32 bg-white">
+        {/* <section className="py-20 sm:py-24 md:py-32 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeading
               title="Welcome to The Fort Residency"
@@ -75,10 +75,10 @@ export default function Home() {
               ))}
             </div>
           </div>
-        </section>
+        </section> */}
 
         {/* Rooms Section */}
-        <section id="rooms" className="py-20 sm:py-24 md:py-32 bg-slate-50">
+        {/* <section id="rooms" className="py-20 sm:py-24 md:py-32 bg-slate-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeading
               title="Room Types"
@@ -104,7 +104,7 @@ export default function Home() {
               </Card>
             </div>
           </div>
-        </section>
+        </section> */}
 
         {/* Facilities Section */}
         <FacilitiesSection />
@@ -113,7 +113,7 @@ export default function Home() {
         <GallerySection />
 
         {/* Why Choose Us */}
-        <WhyChooseUsSection />
+        {/* <WhyChooseUsSection /> */}
 
         {/* Testimonials */}
         <TestimonialsSection />

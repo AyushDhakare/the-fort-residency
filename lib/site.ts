@@ -70,8 +70,8 @@ export const navigation: NavigationItem[] = [
   { label: "Rooms", href: "/#rooms", id: "rooms" },
   { label: "Facilities", href: "/#facilities", id: "facilities" },
   { label: "Hostel Spaces", href: "/#gallery", id: "gallery" },
-  { label: "Contact", href: "/#contact", id: "contact" },
-  { label: "Book Now", href: "/#contact", id: "book-now" },
+  { label: "Contact", href: "/contact", id: "contact" },
+  { label: "Book Now", href: "/contact", id: "book-now" },
 ];
 
 export const footerNavigation: FooterSection[] = [
@@ -95,7 +95,7 @@ export const footerNavigation: FooterSection[] = [
   {
     title: "Support",
     links: [
-      { label: "Contact Us", href: "/#contact" },
+      { label: "Contact Us", href: "/contact" },
       {
         label: contactInfo.email ? "Support Email" : "Email Not Available",
         href: contactInfo.email ? `mailto:${contactInfo.email}` : "#",
@@ -186,33 +186,7 @@ export const testimonials: Testimonial[] = [
       "Perfect blend of comfort and affordability. The facilities are top-notch and the security team is always vigilant.",
     rating: 4,
   },
-  {
-    id: "arjun-verma",
-    name: "Arjun Verma",
-    role: "Medical Student",
-    college: "Sharda University",
-    content:
-      "Couldn't ask for a better place. The study environment is peaceful, and the support from the management is exceptional.",
-    rating: 5,
-  },
-  {
-    id: "sneha-gupta",
-    name: "Sneha Gupta",
-    role: "B.A Student",
-    college: "KCC Institute",
-    content:
-      "Clean, safe, and well-located. I love the common areas where we can hang out with friends and study together.",
-    rating: 5,
-  },
-  {
-    id: "vikram-singh",
-    name: "Vikram Singh",
-    role: "BA LLB Student",
-    college: "Lloyd Institute",
-    content:
-      "The facilities match the price perfectly. Great value for money with excellent customer service.",
-    rating: 4,
-  },
+  
 ];
 
 // ============================================================================

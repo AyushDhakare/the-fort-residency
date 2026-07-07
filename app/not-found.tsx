@@ -28,7 +28,7 @@ export default function NotFound() {
             <HomeIcon className="w-5 h-5 mr-2" />
             Back to Home
           </Button>
-          <Button href="/#contact" variant="secondary" size="lg">
+          <Button href="/contact" variant="secondary" size="lg">
             Contact Us
           </Button>
         </div>

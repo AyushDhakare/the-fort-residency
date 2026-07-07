@@ -76,7 +76,7 @@ export function Hero() {
             {hero.ctaText}
             <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-2" />
           </Button>
-          <Button
+          {/* <Button
             href={siteConfig.socialMedia.whatsapp}
             variant="secondary"
             size="lg"
@@ -87,7 +87,7 @@ export function Hero() {
               <FaWhatsapp className="w-5 h-5" aria-hidden="true" />
               {siteConfig.cta.secondaryCtaText}
             </span>
-          </Button>
+          </Button> */}
         </div>
 
         {/* Stats Grid */}

@@ -6,7 +6,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useCallback, type MouseEvent } from "react";
+import { useState, useCallback } from "react";
 import { Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/lib/site";
@@ -19,7 +19,6 @@ export function Navbar() {
 
   const isActive = useCallback(
     (href: string) => {
-      // For hash links, only check the pathname part
       const path = href.split("#")[0] || "/";
       return pathname === path;
     },
@@ -34,39 +33,24 @@ export function Navbar() {
     setIsOpen(false);
   }, []);
 
-  const scrollToContact = useCallback(
-    (event?: MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => {
-      const section = document.getElementById("contact");
-      if (!section) return;
-      event?.preventDefault();
-      section.scrollIntoView({ behavior: "smooth" });
-      if (globalThis.location.hash !== "#contact") {
-        globalThis.history.replaceState(null, "", "/#contact");
-      }
-    },
-    [],
-  );
-
   return (
     <nav
       className="sticky top-0 z-50 bg-white shadow-md"
       role="navigation"
       aria-label="Main navigation"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          {/* Logo */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between">
           <Logo href="/" width={40} height={40} />
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex gap-8">
+          <div className="hidden gap-8 md:flex">
             {siteConfig.navigation.map((item) => (
               <Link
                 key={item.id ?? item.href}
                 href={item.href}
-                className={`transition-colors duration-300 font-medium hover:text-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-500 rounded px-2 py-1 ${
+                className={`rounded px-2 py-1 font-medium transition-colors duration-300 hover:text-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-500 ${
                   isActive(item.href)
-                    ? "text-amber-600 font-semibold"
+                    ? "font-semibold text-amber-600"
                     : "text-gray-700"
                 }`}
                 aria-current={isActive(item.href) ? "page" : undefined}
@@ -76,35 +60,27 @@ export function Navbar() {
             ))}
           </div>
 
-          {/* CTA Button */}
           <div className="hidden md:block">
-            <Button
-              href="/#contact"
-              variant="primary"
-              size="md"
-              onClick={scrollToContact}
-            >
+            <Button href="/contact" variant="primary" size="md">
               Book Now
             </Button>
           </div>
 
-          {/* Mobile Menu Button */}
           <button
             onClick={toggleMenu}
-            className="md:hidden p-2 hover:bg-gray-100 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-amber-500"
+            className="rounded-lg p-2 transition-colors hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-amber-500 md:hidden"
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
             aria-label="Toggle navigation menu"
           >
-            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
 
-        {/* Mobile Menu */}
         {isOpen && (
           <section
             id="mobile-menu"
-            className="md:hidden pb-4 border-t border-gray-200"
+            className="border-t border-gray-200 pb-4 md:hidden"
             aria-label="Mobile navigation"
           >
             <div className="flex flex-col gap-2 py-4">
@@ -113,9 +89,9 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={closeMenu}
-                  className={`px-4 py-3 rounded-lg transition-all duration-300 font-medium hover:bg-amber-50 hover:text-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-500 ${
+                  className={`rounded-lg px-4 py-3 font-medium transition-all duration-300 hover:bg-amber-50 hover:text-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-500 ${
                     isActive(item.href)
-                      ? "bg-amber-100 text-amber-600 font-semibold"
+                      ? "bg-amber-100 font-semibold text-amber-600"
                       : "text-gray-700"
                   }`}
                   aria-current={isActive(item.href) ? "page" : undefined}
@@ -124,14 +100,11 @@ export function Navbar() {
                 </Link>
               ))}
               <Button
-                href="/#contact"
+                href="/contact"
                 variant="primary"
                 size="md"
-                className="w-full mt-2"
-                onClick={(event: MouseEvent<HTMLAnchorElement>) => {
-                  closeMenu();
-                  scrollToContact(event);
-                }}
+                className="mt-2 w-full"
+                onClick={closeMenu}
               >
                 Enquire Now
               </Button>
